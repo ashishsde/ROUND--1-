@@ -1,0 +1,70 @@
+Write a query to calculate the average age of employees in each department.
+
+SELECT d.name, AVG(e.age)
+FROM departments as d
+LEFT JOIN employees as e on
+(d.id = e.department_id)
+GROUP BY d.name;
+
++------------+------------+
+| name       | AVG(e.age) |
++------------+------------+
+| IT         |    37.5500 |
+| HR         |    38.4000 |
+| Finance    |    41.4500 |
+| Marketing  |    41.4000 |
+| Operations |    38.5500 |
++------------+------------+
+
+
+
+Write a query to find the department with the highest number of employees whose age is above 40.
+
+SELECT x.name,x.no_of_employees 
+FROM (
+SELECT d.name , count(e.id) as no_of_employees
+FROM departments as  d
+LEFT JOIN employees  as e ON 
+(d.id = e.department_id)
+WHERE e.age > 40 
+GROUP BY d.name
+)x 
+ORDER BY x.no_of_employees DESC
+LIMIT 1;
+
++------------+-----------------+
+| name       | no_of_employees |
++------------+-----------------+
+| Operations |             101 |
++------------+-----------------+
+
+
+Write a query to retrieve the count of employees who have in joined in last 100 days.
+
+SELECT COUNT(distinct id) as no_of_employees
+FROM employees
+WHERE joining_date >= DATE_SUB(CURDATE(), INTERVAL 100 DAY) 
+
++-----------------+
+| no_of_employees |
++-----------------+
+|             100 |
++-----------------+
+
+
+
+Write a query to update the joining date of all employees in the HR department to the yesterday.
+
+UPDATE employees SET joining_date = DATE_SUB(CURDATE(),INTERVAL 1 DAY)
+WHERE employees.department_id IN (SELECT id FROM departments WHERE departments.name='HR');
+
+Write a query to retrieve the count of employees who have in joined in last 100 days.
+ 
+SELECT COUNT(distinct id) as no_of_employees
+FROM employees
+WHERE joining_date >= DATE_SUB(CURDATE(), INTERVAL 100 DAY) ;
+
+| no_of_employees |
++-----------------+
+|             280 |
++-----------------+
